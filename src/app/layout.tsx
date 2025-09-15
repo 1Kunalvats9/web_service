@@ -14,7 +14,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    // @ts-ignore
+    // @ts-expect-error: allow custom attribute `webcrx` on <html> for extension integration
     <html lang="en" className="dark" webcrx="">
       <head>
         <style>{`

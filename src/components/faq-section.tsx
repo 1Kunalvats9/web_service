@@ -91,7 +91,7 @@ export function FAQSection() {
           transition={{ duration: 0.6, delay: 0.2 }}
           viewport={{ once: true }}
         >
-          Questions? We've got{" "}
+          Questions? We&apos;ve got{" "}
           <span className="bg-gradient-to-b from-yellow-500 via-yellow-600 to-black bg-clip-text text-transparent">
             answers
           </span>
