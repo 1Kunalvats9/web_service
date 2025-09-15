@@ -14,7 +14,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="dark">
+    // @ts-ignore
+    <html lang="en" className="dark" webcrx="">
       <head>
         <style>{`
 html {
