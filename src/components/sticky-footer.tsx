@@ -33,7 +33,7 @@ export function StickyFooter() {
       {isAtBottom && (
         <motion.div
           className="fixed z-50 bottom-0 left-0 w-full h-80 flex justify-center items-center"
-          style={{ backgroundColor: "#000000" }}
+          style={{ backgroundColor: "#FFD700" }}
           initial={{ y: "100%" }}
           animate={{ y: 0 }}
           exit={{ y: "100%" }}
@@ -41,7 +41,7 @@ export function StickyFooter() {
         >
           <div
             className="relative overflow-hidden w-full h-full flex justify-end px-12 text-right items-start py-12"
-            style={{ color: "#ffffff" }}
+            style={{ color: "#000000" }}
           >
             <motion.div
               className="flex flex-row space-x-12 sm:space-x-16 md:space-x-24 text-sm sm:text-lg md:text-xl"
@@ -52,25 +52,25 @@ export function StickyFooter() {
               <ul className="space-y-2">
                 <li
                   className="hover:underline cursor-pointer transition-colors"
-                  style={{ color: "#ffffff" }}
-                  onMouseEnter={(e) => ((e.target as HTMLElement).style.color = "rgba(255, 255, 255, 0.8)")}
-                  onMouseLeave={(e) => ((e.target as HTMLElement).style.color = "#ffffff")}
+                  style={{ color: "#000000" }}
+                  onMouseEnter={(e) => ((e.target as HTMLElement).style.color = "rgba(0, 0, 0, 0.6)")}
+                  onMouseLeave={(e) => ((e.target as HTMLElement).style.color = "#000000")}
                 >
                   Home
                 </li>
                 <li
                   className="hover:underline cursor-pointer transition-colors"
-                  style={{ color: "#ffffff" }}
-                  onMouseEnter={(e) => ((e.target as HTMLElement).style.color = "rgba(255, 255, 255, 0.8)")}
-                  onMouseLeave={(e) => ((e.target as HTMLElement).style.color = "#ffffff")}
+                  style={{ color: "#000000" }}
+                  onMouseEnter={(e) => ((e.target as HTMLElement).style.color = "rgba(0, 0, 0, 0.6)")}
+                  onMouseLeave={(e) => ((e.target as HTMLElement).style.color = "#000000")}
                 >
                   Docs
                 </li>
                 <li
                   className="hover:underline cursor-pointer transition-colors"
-                  style={{ color: "#ffffff" }}
-                  onMouseEnter={(e) => ((e.target as HTMLElement).style.color = "rgba(255, 255, 255, 0.8)")}
-                  onMouseLeave={(e) => ((e.target as HTMLElement).style.color = "#ffffff")}
+                  style={{ color: "#000000" }}
+                  onMouseEnter={(e) => ((e.target as HTMLElement).style.color = "rgba(0, 0, 0, 0.6)")}
+                  onMouseLeave={(e) => ((e.target as HTMLElement).style.color = "#000000")}
                 >
                   Components
                 </li>
@@ -78,25 +78,25 @@ export function StickyFooter() {
               <ul className="space-y-2">
                 <li
                   className="hover:underline cursor-pointer transition-colors"
-                  style={{ color: "#ffffff" }}
-                  onMouseEnter={(e) => ((e.target as HTMLElement).style.color = "rgba(255, 255, 255, 0.8)")}
-                  onMouseLeave={(e) => ((e.target as HTMLElement).style.color = "#ffffff")}
+                  style={{ color: "#000000" }}
+                  onMouseEnter={(e) => ((e.target as HTMLElement).style.color = "rgba(0, 0, 0, 0.6)")}
+                  onMouseLeave={(e) => ((e.target as HTMLElement).style.color = "#000000")}
                 >
                   Github
                 </li>
                 <li
                   className="hover:underline cursor-pointer transition-colors"
-                  style={{ color: "#ffffff" }}
-                  onMouseEnter={(e) => ((e.target as HTMLElement).style.color = "rgba(255, 255, 255, 0.8)")}
-                  onMouseLeave={(e) => ((e.target as HTMLElement).style.color = "#ffffff")}
+                  style={{ color: "#000000" }}
+                  onMouseEnter={(e) => ((e.target as HTMLElement).style.color = "rgba(0, 0, 0, 0.6)")}
+                  onMouseLeave={(e) => ((e.target as HTMLElement).style.color = "#000000")}
                 >
                   Twitter
                 </li>
                 <li
                   className="hover:underline cursor-pointer transition-colors"
-                  style={{ color: "#ffffff" }}
-                  onMouseEnter={(e) => ((e.target as HTMLElement).style.color = "rgba(255, 255, 255, 0.8)")}
-                  onMouseLeave={(e) => ((e.target as HTMLElement).style.color = "#ffffff")}
+                  style={{ color: "#000000" }}
+                  onMouseEnter={(e) => ((e.target as HTMLElement).style.color = "rgba(0, 0, 0, 0.6)")}
+                  onMouseLeave={(e) => ((e.target as HTMLElement).style.color = "#000000")}
                 >
                   Discord
                 </li>
@@ -104,12 +104,12 @@ export function StickyFooter() {
             </motion.div>
             <motion.h2
               className="absolute bottom-0 left-0 translate-y-1/3 sm:text-[192px] text-[80px] font-bold select-none"
-              style={{ color: "#ffffff" }}
+              style={{ color: "#000000" }}
               initial={{ opacity: 0, x: -100 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
             >
-              v0
+              Agency
             </motion.h2>
           </div>
         </motion.div>

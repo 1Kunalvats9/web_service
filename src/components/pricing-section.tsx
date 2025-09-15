@@ -3,6 +3,7 @@
 import { motion } from "framer-motion"
 import { Check, Sparkles } from "lucide-react"
 import { useState } from "react"
+import { YellowCardSpotlight } from "@/components/ui/yellow-card-spotlight"
 
 const pricingPlans = [
   {
@@ -66,13 +67,13 @@ export function PricingSection() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-100 border border-gray-200 backdrop-blur-sm mb-6"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-yellow-100 border border-yellow-200 backdrop-blur-sm mb-6"
           >
-            <Sparkles className="w-4 h-4 text-black" />
-            <span className="text-sm font-medium text-gray-700">Pricing</span>
+            <Sparkles className="w-4 h-4 text-yellow-600" />
+            <span className="text-sm font-medium text-yellow-700">Pricing</span>
           </motion.div>
 
-          <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-black via-black to-gray-600 bg-clip-text text-transparent mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-yellow-500 via-yellow-600 to-black bg-clip-text text-transparent mb-4">
             Choose your plan
           </h2>
 
@@ -86,12 +87,12 @@ export function PricingSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="flex items-center justify-center gap-4 p-1 bg-gray-100 rounded-full border border-gray-200 backdrop-blur-sm w-fit mx-auto"
+            className="flex items-center justify-center gap-4 p-1 bg-yellow-100 rounded-full border border-yellow-200 backdrop-blur-sm w-fit mx-auto"
           >
             <button
               onClick={() => setIsAnnual(false)}
               className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
-                !isAnnual ? "bg-black text-white shadow-lg" : "text-gray-600 hover:text-gray-800"
+                !isAnnual ? "bg-yellow-500 text-black shadow-lg" : "text-yellow-600 hover:text-yellow-800"
               }`}
             >
               Monthly
@@ -99,7 +100,7 @@ export function PricingSection() {
             <button
               onClick={() => setIsAnnual(true)}
               className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-200 relative ${
-                isAnnual ? "bg-black text-white shadow-lg" : "text-gray-600 hover:text-gray-800"
+                isAnnual ? "bg-yellow-500 text-black shadow-lg" : "text-yellow-600 hover:text-yellow-800"
               }`}
             >
               Annual
@@ -120,57 +121,62 @@ export function PricingSection() {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
               whileHover={{ y: -5 }}
-              className={`relative rounded-2xl p-8 backdrop-blur-sm border transition-all duration-300 ${
-                plan.popular
-                  ? "bg-gradient-to-b from-black/10 to-transparent border-black/30 shadow-lg shadow-black/10"
-                  : "bg-white border-gray-200 hover:border-gray-300"
-              }`}
             >
-              {plan.popular && (
-                <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                  <div className="bg-gradient-to-r from-black to-black/80 text-white text-sm font-medium px-4 py-2 rounded-full">
-                    Most Popular
-                  </div>
-                </div>
-              )}
-
-              <div className="text-center mb-8">
-                <h3 className="text-xl font-bold text-black mb-2">{plan.name}</h3>
-                <div className="flex items-baseline justify-center gap-1 mb-2">
-                  {plan.price ? (
-                    <span className="text-4xl font-bold text-black">{plan.price}</span>
-                  ) : (
-                    <>
-                      <span className="text-4xl font-bold text-black">
-                        ${isAnnual ? plan.annualPrice : plan.monthlyPrice}
-                      </span>
-                      <span className="text-gray-600 text-lg">{isAnnual ? "/year" : "/month"}</span>
-                    </>
-                  )}
-                </div>
-                <p className="text-gray-600 text-sm">{plan.description}</p>
-              </div>
-
-              <ul className="space-y-4 mb-8">
-                {plan.features.map((feature, featureIndex) => (
-                  <li key={featureIndex} className="flex items-center gap-3">
-                    <Check className="w-5 h-5 text-black flex-shrink-0" />
-                    <span className="text-gray-700 text-sm">{feature}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className={`w-full py-3 px-6 rounded-lg font-medium transition-all duration-200 ${
+              <YellowCardSpotlight
+                className={`p-8 transition-all duration-300 ${
                   plan.popular
-                    ? "bg-gradient-to-r from-black to-black/80 text-white shadow-lg shadow-black/25 hover:shadow-black/40"
-                    : "bg-gray-100 text-black border border-gray-200 hover:bg-gray-200"
+                    ? "bg-gradient-to-b from-yellow-500/10 to-transparent border-yellow-500/30 shadow-lg shadow-yellow-500/10"
+                    : "bg-white border-yellow-200 hover:border-yellow-300"
                 }`}
+                color="rgba(255, 215, 0, 0.6)"
+                radius={300}
               >
-                {plan.cta}
-              </motion.button>
+                {plan.popular && (
+                  <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                    <div className="bg-gradient-to-r from-yellow-500 to-yellow-600 text-black text-sm font-medium px-4 py-2 rounded-full">
+                      Most Popular
+                    </div>
+                  </div>
+                )}
+
+                <div className="text-center mb-8">
+                  <h3 className="text-xl font-bold text-black mb-2">{plan.name}</h3>
+                  <div className="flex items-baseline justify-center gap-1 mb-2">
+                    {plan.price ? (
+                      <span className="text-4xl font-bold text-black">{plan.price}</span>
+                    ) : (
+                      <>
+                        <span className="text-4xl font-bold text-black">
+                          ${isAnnual ? plan.annualPrice : plan.monthlyPrice}
+                        </span>
+                        <span className="text-gray-600 text-lg">{isAnnual ? "/year" : "/month"}</span>
+                      </>
+                    )}
+                  </div>
+                  <p className="text-gray-600 text-sm">{plan.description}</p>
+                </div>
+
+                <ul className="space-y-4 mb-8">
+                  {plan.features.map((feature, featureIndex) => (
+                    <li key={featureIndex} className="flex items-center gap-3">
+                      <Check className="w-5 h-5 text-black flex-shrink-0" />
+                      <span className="text-gray-700 text-sm">{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <motion.button
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  className={`w-full py-3 px-6 rounded-lg font-medium transition-all duration-200 ${
+                    plan.popular
+                      ? "bg-gradient-to-r from-yellow-500 to-yellow-600 text-black shadow-lg shadow-yellow-500/25 hover:shadow-yellow-500/40"
+                      : "bg-yellow-100 text-black border border-yellow-200 hover:bg-yellow-200"
+                  }`}
+                >
+                  {plan.cta}
+                </motion.button>
+              </YellowCardSpotlight>
             </motion.div>
           ))}
         </div>
@@ -183,11 +189,11 @@ export function PricingSection() {
           transition={{ duration: 0.6, delay: 0.4 }}
           className="text-center mt-16"
         >
-          <p className="text-white/60 mb-4">Need a custom solution? We're here to help.</p>
+          <p className="text-gray-600 mb-4">Need a custom solution? We&apos;re here to help.</p>
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="text-[#e78a53] hover:text-[#e78a53]/80 font-medium transition-colors"
+            className="text-yellow-600 hover:text-yellow-700 font-medium transition-colors"
           >
             Contact our sales team →
           </motion.button>

@@ -3,56 +3,56 @@ import { Marquee } from "@/components/magicui/marquee"
 const testimonials = [
   {
     name: "Arjun Mehta",
-    username: "@arjdev",
-    body: "v0 has completely changed the way I build UIs. Generate, copy-paste, done. No more design stress.",
+    username: "Founder, D2C Brand",
+    body: "Our new site loads in under 1s and conversions are up 38%. The team handled design, dev, and Core Web Vitals without hand‑holding.",
     img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face",
   },
   {
     name: "Sara Lin",
-    username: "@sara.codes",
-    body: "Honestly shocked at how smooth the v0 generated components are out of the box. Just works perfectly.",
+    username: "Head of Growth, SaaS",
+    body: "Meta and Google ads finally track correctly. After creative testing and CRO, our CPA dropped 42% while pipeline grew.",
     img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&h=150&fit=crop&crop=face",
   },
   {
     name: "Devon Carter",
-    username: "@devninja",
-    body: "Our team launched a client site in 2 days using v0 components. Saved so much development time.",
+    username: "Ecom Owner",
+    body: "From idea to launch in 3 weeks. Clean CMS, SEO set‑up, and a checkout that actually converts. Revenue bump was immediate.",
     img: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face",
   },
   {
     name: "Priya Shah",
-    username: "@priyacodes",
-    body: "Generated a few components in v0 and everything blended perfectly with our codebase. Massive W.",
+    username: "Content Creator",
+    body: "Short‑form video edits are on brand and thumb‑stopping. Watch time is up and our ads no longer get skipped.",
     img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&h=150&fit=crop&crop=face",
   },
   {
     name: "Leo Martin",
-    username: "@leobuilds",
-    body: "Found a beautiful hero section in v0, tweaked the prompt, and shipped in 15 minutes. Game changer.",
+    username: "Agency Partner",
+    body: "They rebuilt a legacy site with modern performance and accessibility. Organic traffic and demo requests both climbed.",
     img: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face",
   },
   {
     name: "Chloe Winters",
-    username: "@chloewinters",
-    body: "v0 helped us prototype multiple landing pages without writing CSS once. Pure magic.",
+    username: "Founder, Local Services",
+    body: "Clear tracking and reports every week. Calls and form fills are up, and we finally know which ads drive results.",
     img: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&h=150&fit=crop&crop=face",
   },
   {
     name: "Ayaan Malik",
-    username: "@ayaan_dev",
-    body: "As a solo founder, v0 lets me move fast without sacrificing design quality. Essential tool.",
+    username: "Solo Founder",
+    body: "They shipped fast without cutting corners—brand, UX, and SEO were all dialed. Smooth handoff to our team.",
     img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop&crop=face",
   },
   {
     name: "Monica Reeves",
-    username: "@monicareeves",
-    body: "Can't believe how polished the v0 generated components look. Clients are impressed every time.",
+    username: "Ecom Marketer",
+    body: "UGC ads plus landing page tweaks delivered a 2.3× ROAS in month one. Iterations kept improving results.",
     img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&h=150&fit=crop&crop=face",
   },
   {
     name: "James Roy",
-    username: "@jamesrdev",
-    body: "v0 is a lifesaver when deadlines are tight. Generate a component, tweak, and deploy instantly.",
+    username: "Ops Lead, B2B",
+    body: "They unified analytics across site and ads. Sales knows which channels close and we allocate budget confidently.",
     img: "https://images.unsplash.com/photo-1507591064344-4c6ce005b128?w=150&h=150&fit=crop&crop=face",
   },
 ]
@@ -73,8 +73,8 @@ const TestimonialCard = ({
   body: string
 }) => {
   return (
-    <div className="relative w-full max-w-xs overflow-hidden rounded-3xl border border-gray-200 bg-white p-10 shadow-lg">
-      <div className="absolute -top-5 -left-5 -z-10 h-40 w-40 rounded-full bg-gradient-to-b from-gray-100 to-transparent blur-md"></div>
+    <div className="relative w-full max-w-xs overflow-hidden rounded-3xl border border-yellow-100 bg-white p-10 shadow-lg">
+      <div className="absolute -top-5 -left-5 -z-10 h-40 w-40 rounded-full bg-gradient-to-b from-yellow-50 to-transparent blur-md"></div>
 
       <div className="text-gray-700 leading-relaxed">{body}</div>
 
@@ -97,19 +97,19 @@ export function TestimonialsSection() {
           <div className="flex justify-center">
             <button
               type="button"
-              className="group relative z-[60] mx-auto rounded-full border border-gray-200 bg-gray-100 px-6 py-1 text-xs transition-all duration-300 hover:scale-105 hover:shadow-xl active:scale-100 md:text-sm"
+              className="group relative z-[60] mx-auto rounded-full border border-yellow-200 bg-yellow-100 px-6 py-1 text-xs transition-all duration-300 hover:scale-105 hover:shadow-xl active:scale-100 md:text-sm"
             >
-              <div className="absolute inset-x-0 -top-px mx-auto h-0.5 w-1/2 bg-gradient-to-r from-transparent via-black to-transparent shadow-2xl transition-all duration-500 group-hover:w-3/4"></div>
-              <div className="absolute inset-x-0 -bottom-px mx-auto h-0.5 w-1/2 bg-gradient-to-r from-transparent via-black to-transparent shadow-2xl transition-all duration-500 group-hover:h-px"></div>
-              <span className="relative text-black">Testimonials</span>
+              <div className="absolute inset-x-0 -top-px mx-auto h-0.5 w-1/2 bg-gradient-to-r from-transparent via-yellow-500 to-transparent shadow-2xl transition-all duration-500 group-hover:w-3/4"></div>
+              <div className="absolute inset-x-0 -bottom-px mx-auto h-0.5 w-1/2 bg-gradient-to-r from-transparent via-yellow-500 to-transparent shadow-2xl transition-all duration-500 group-hover:h-px"></div>
+              <span className="relative text-yellow-700">Testimonials</span>
             </button>
           </div>
-          <h2 className="mt-5 bg-gradient-to-r from-black via-black to-gray-600 bg-clip-text text-center text-4xl font-semibold tracking-tighter text-transparent md:text-[54px] md:leading-[60px] relative z-10">
+          <h2 className="mt-5 bg-gradient-to-r from-yellow-500 via-yellow-600 to-black bg-clip-text text-center text-4xl font-semibold tracking-tighter text-transparent md:text-[54px] md:leading-[60px] relative z-10">
             What our users say
           </h2>
 
           <p className="mt-5 relative z-10 text-center text-lg text-gray-600">
-            From intuitive design to powerful features, our app has become an essential tool for users around the world.
+            Real results from brands we’ve helped with high‑performance websites, data‑driven marketing, video ads, and CRO.
           </p>
         </div>
 
@@ -140,10 +140,10 @@ export function TestimonialsSection() {
         </div>
 
         <div className="-mt-8 flex justify-center">
-          <button className="group relative inline-flex items-center gap-2 rounded-full border border-gray-200 bg-gray-100 px-6 py-3 text-sm font-medium text-black transition-all hover:border-gray-300 hover:bg-gray-200 active:scale-95">
-            <div className="absolute inset-x-0 -top-px mx-auto h-px w-3/4 bg-gradient-to-r from-transparent via-black/40 to-transparent"></div>
-            <div className="absolute inset-x-0 -bottom-px mx-auto h-px w-3/4 bg-gradient-to-r from-transparent via-black/40 to-transparent"></div>
-            <svg className="h-4 w-4 text-black" fill="currentColor" viewBox="0 0 24 24">
+          <button className="group relative inline-flex items-center gap-2 rounded-full border border-yellow-200 bg-yellow-100 px-6 py-3 text-sm font-medium text-yellow-700 transition-all hover:border-yellow-300 hover:bg-yellow-200 active:scale-95">
+            <div className="absolute inset-x-0 -top-px mx-auto h-px w-3/4 bg-gradient-to-r from-transparent via-yellow-500/40 to-transparent"></div>
+            <div className="absolute inset-x-0 -bottom-px mx-auto h-px w-3/4 bg-gradient-to-r from-transparent via-yellow-500/40 to-transparent"></div>
+            <svg className="h-4 w-4 text-yellow-600" fill="currentColor" viewBox="0 0 24 24">
               <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"></path>
             </svg>
             Share your experience

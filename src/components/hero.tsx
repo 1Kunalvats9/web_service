@@ -1,17 +1,20 @@
 "use client"
 
-import { PixelCard } from "../ui/pixelcards"
+import { PixelCard } from "./ui/pixelcards"
 import { geist } from "@/lib/fonts"
 import { cn } from "@/lib/utils"
 import { CloudLightning, MoveRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import HomeBadge from "../ui/home-badge"
-import { Beam } from "../ui/gridbeam"
+import HomeBadge from "./ui/home-badge"
+import { Beam } from "../components/ui/gridbeam"
 import { Sparkles } from "lucide-react"
 import { useEffect, useState } from "react"
-import { CardHoverEffect } from "../ui/pulse-card"
+import { CardHoverEffect } from "../components/ui/pulse-card"
 import { motion } from "framer-motion"
 import Link from "next/link"
+import gsap from "gsap"
+import { ScrollTrigger } from 'gsap/all'
+import {useGSAP} from "@gsap/react"
 
 const PIXEL_SCRIPT_URL =
   "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/pixel-RKkUKH2OXWk9adKbDnozmndkwseTQh.js"
@@ -46,6 +49,82 @@ export default function Hero() {
 
     return () => {
       observer.disconnect()
+    }
+  }, [])
+
+  useGSAP(() => {
+    gsap.registerPlugin(ScrollTrigger)
+
+    const isMobile = window.matchMedia && window.matchMedia('(max-width: 767px)').matches
+
+    const titleElement = document.querySelector('#hero-section .title') as HTMLElement | null
+    if (titleElement && !titleElement.dataset.split) {
+      const original = titleElement.textContent || ''
+      const chars = Array.from(original)
+      titleElement.innerHTML = chars
+        .map((c) => `<span class="char text-gradient inline-block will-change-transform">${c === ' ' ? '&nbsp;' : c}</span>`) // keep spaces
+        .join('')
+      titleElement.dataset.split = 'true'
+    }
+
+    const paragraphElement = document.querySelector('#hero-section .subtitle') as HTMLElement | null
+    if (paragraphElement && !paragraphElement.dataset.split) {
+      const words = (paragraphElement.textContent || '').split(/(\s+)/)
+      paragraphElement.innerHTML = words
+        .map((w) => (w.trim() === '' ? w : `<span class="word inline-block will-change-transform">${w}</span>`))
+        .join('')
+      paragraphElement.dataset.split = 'true'
+    }
+
+    const charSpans = gsap.utils.toArray<HTMLElement>('#hero-section .title .char')
+    const wordSpans = gsap.utils.toArray<HTMLElement>('#hero-section .subtitle .word')
+
+    if (charSpans.length) {
+      gsap.from(charSpans, {
+        yPercent: 100,
+        opacity: 0,
+        duration: 1.2,
+        ease: 'expo.out',
+        stagger: 0.04,
+      })
+    }
+
+    if (wordSpans.length) {
+      gsap.from(wordSpans, {
+        opacity: 0,
+        yPercent: 40,
+        duration: 1.1,
+        ease: 'expo.out',
+        stagger: 0.03,
+        delay: 0.2,
+      })
+    }
+
+    gsap
+      .timeline({
+        scrollTrigger: {
+          trigger: '#hero-section',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
+      })
+      .to('#hero-section .right-leaf', { y: 200 }, 0)
+      .to('#hero-section .left-leaf', { y: -200 }, 0)
+      .to('#hero-section .arrow', { y: 100 }, 0)
+
+    // Pin subtle movement of the heading on scroll for premium feel
+    if (!isMobile && titleElement) {
+      gsap.to(titleElement, {
+        yPercent: -5,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '#hero-section',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
+      })
     }
   }, [])
 
@@ -93,7 +172,7 @@ export default function Hero() {
         width={300}
         draggable={false}
         height={300}
-        className="absolute top-0 right-0 z-[2] object-cover object-center select-none"
+        className="absolute top-0 right-0 z-[2] object-cover object-center select-none right-leaf"
       />
       <img
         src="/vector2.png"
@@ -101,7 +180,7 @@ export default function Hero() {
         width={300}
         height={300}
         draggable={false}
-        className="absolute top-0 left-0 z-[2] object-cover object-center select-none"
+        className="absolute top-0 left-0 z-[2] object-cover object-center select-none left-leaf"
       />
       <img
         src="/vector5.webp"
@@ -109,7 +188,7 @@ export default function Hero() {
         width={300}
         draggable={false}
         height={300}
-        className="absolute bottom-0 -left-44 z-[2] -rotate-90 object-cover object-center select-none"
+        className="absolute bottom-0 -left-44 z-[2] -rotate-90 object-cover object-center select-none left-leaf"
       />
       <img
         src="/vector6.png"
@@ -117,7 +196,7 @@ export default function Hero() {
         width={300}
         draggable={false}
         height={300}
-        className="absolute -right-44 bottom-0 z-[2] rotate-90 object-cover object-center select-none"
+        className="absolute -right-44 bottom-0 z-[2] rotate-90 object-cover object-center select-none right-leaf"
       />
       <div className="container mx-auto px-4 2xl:max-w-[1400px]">
         <motion.div
@@ -139,14 +218,14 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.2 }}
           >
-            Prebuilt UI
+            <span className="title inline-block">Prebuilt UI</span>
             <img
               src="/rose.webp"
               alt="Logo"
               draggable={false}
               className="mx-4 mb-2 inline-block h-12 w-12 md:h-16 md:w-16"
             />
-            blocks to ship beautiful MVPs fast.
+            <span className="title inline-block">blocks to ship beautiful MVPs fast.</span>
           </motion.h1>
         </div>
         <motion.div
@@ -155,7 +234,7 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.3 }}
         >
-          <p className="text-muted-foreground text-xl">
+          <p className="text-muted-foreground text-xl subtitle">
             Copy-paste beautiful, responsive components without worrying about styling or animations. Build faster,
             launch sooner.
           </p>
@@ -190,7 +269,7 @@ export default function Hero() {
             transition={{ duration: 1, delay: 1.25 }}
             src="/vector4.webp"
             alt="Next.js"
-            className="mt-4 mr-2 hidden w-96 brightness-[4] select-none xl:block"
+            className="mt-4 mr-2 hidden w-96 brightness-[4] select-none xl:block arrow"
           />
           <span className="text-sm text-gray-500">We use industry standards like </span>
           <img

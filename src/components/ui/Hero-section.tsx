@@ -24,7 +24,7 @@ export default function HeroSection() {
       <main className="relative px-6 pt-12">
         {/* Gradient blob */}
         <div
-          className="absolute right-0 top-0 h-[300px] w-[300px] animate-pulse rounded-full bg-gradient-to-br from-pink-400 via-orange-300 to-yellow-200 opacity-70 blur-3xl"
+          className="absolute right-0 top-0 h-[300px] w-[300px] animate-pulse rounded-full bg-gradient-to-br from-yellow-400 via-yellow-300 to-yellow-200 opacity-70 blur-3xl"
           aria-hidden="true"
         />
 
@@ -39,10 +39,10 @@ export default function HeroSection() {
 
           <div className="mt-24 flex justify-between">
             <div className="max-w-md">
-              <Button variant="outline" className="rounded-full border-2 border-black px-8 text-black hover:bg-black hover:text-white transition-colors">
+              <Button variant="outline" className="rounded-full border-2 border-yellow-500 px-8 text-black hover:bg-yellow-500 hover:text-black transition-colors">
                 <span className="relative">
                   DISCUSS THE PROJECT
-                  <div className="absolute -left-4 -right-4 -top-4 -bottom-4 animate-spin-slow rounded-full border border-black opacity-50"></div>
+                  <div className="absolute -left-4 -right-4 -top-4 -bottom-4 animate-spin-slow rounded-full border border-yellow-500 opacity-50"></div>
                 </span>
               </Button>
               <p className="mt-8 text-sm leading-relaxed text-gray-600">

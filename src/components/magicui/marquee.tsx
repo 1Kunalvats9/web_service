@@ -10,7 +10,8 @@ interface MarqueeProps {
   children?: ReactNode
   vertical?: boolean
   repeat?: number
-  [key: string]: any
+  // Allow additional HTMLDivElement props without using any
+  [key: string]: unknown
 }
 
 export function Marquee({

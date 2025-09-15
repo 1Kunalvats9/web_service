@@ -41,8 +41,8 @@ export default function Features() {
 
   return (
     <section id="features" className="text-foreground relative overflow-hidden py-12 sm:py-24 md:py-32">
-      <div className="bg-gray-200 absolute -top-10 left-1/2 h-16 w-44 -translate-x-1/2 rounded-full opacity-40 blur-3xl select-none"></div>
-      <div className="via-gray-300/50 absolute top-0 left-1/2 h-px w-3/5 -translate-x-1/2 bg-gradient-to-r from-transparent to-transparent transition-all ease-in-out"></div>
+      <div className="bg-yellow-200 absolute -top-10 left-1/2 h-16 w-44 -translate-x-1/2 rounded-full opacity-40 blur-3xl select-none"></div>
+      <div className="via-yellow-300/50 absolute top-0 left-1/2 h-px w-3/5 -translate-x-1/2 bg-gradient-to-r from-transparent to-transparent transition-all ease-in-out"></div>
       <motion.div
         ref={ref}
         initial={{ opacity: 0, y: 50 }}
@@ -52,7 +52,7 @@ export default function Features() {
       >
         <h2
           className={cn(
-            "mb-8 bg-gradient-to-b from-black via-black to-gray-800 bg-clip-text text-center text-4xl font-semibold tracking-tighter text-transparent md:text-[54px] md:leading-[60px]",
+            "mb-8 bg-gradient-to-b from-yellow-500 via-yellow-600 to-black bg-clip-text text-center text-4xl font-semibold tracking-tighter text-transparent md:text-[54px] md:leading-[60px]",
             geist.className,
           )}
         >
@@ -79,8 +79,8 @@ export default function Features() {
                 transition={{ duration: 0.5, delay: 0.5 }}
                 whileHover={{
                   scale: 1.02,
-                  borderColor: "rgba(0, 0, 0, 0.6)",
-                  boxShadow: "0 0 30px rgba(0, 0, 0, 0.2)",
+                  borderColor: "rgba(255, 215, 0, 0.6)",
+                  boxShadow: "0 0 30px rgba(255, 215, 0, 0.2)",
                 }}
                 style={{ transition: "all 0s ease-in-out" }}
               >
@@ -267,8 +267,8 @@ export default function Features() {
                 transition={{ duration: 0.5, delay: 0.5 }}
                 whileHover={{
                   scale: 1.02,
-                  borderColor: "rgba(231, 138, 83, 0.6)",
-                  boxShadow: "0 0 30px rgba(231, 138, 83, 0.2)",
+                  borderColor: "rgba(255, 215, 0, 0.6)",
+                  boxShadow: "0 0 30px rgba(255, 215, 0, 0.2)",
                 }}
                 style={{ transition: "all 0s ease-in-out" }}
               >
@@ -324,8 +324,8 @@ export default function Features() {
                 transition={{ duration: 0.5, delay: 1.0 }}
                 whileHover={{
                   scale: 1.02,
-                  borderColor: "rgba(231, 138, 83, 0.5)",
-                  boxShadow: "0 0 30px rgba(231, 138, 83, 0.2)",
+                  borderColor: "rgba(255, 215, 0, 0.5)",
+                  boxShadow: "0 0 30px rgba(255, 215, 0, 0.2)",
                 }}
                 style={{ transition: "all 0s ease-in-out" }}
               >
@@ -342,7 +342,7 @@ export default function Features() {
                     <div className="relative rounded-2xl border border-white/10 bg-black/20 dark:bg-white/5 backdrop-blur-sm">
                       <div className="p-4">
                         <textarea
-                          className="w-full min-h-[100px] bg-transparent border-none text-white placeholder:text-white/50 resize-none focus:outline-none text-base leading-relaxed"
+                          className="w-full min-h-[100px] border-gray-300 bg-transparent border-none text-white placeholder:text-white/50 resize-none focus:outline-none text-base leading-relaxed"
                           placeholder="Search the web..."
                           value={inputValue}
                           onChange={(e) => setInputValue(e.target.value)}
@@ -420,8 +420,8 @@ export default function Features() {
                 whileHover={{
                   rotateY: 5,
                   rotateX: 2,
-                  boxShadow: "0 20px 40px rgba(231, 138, 83, 0.3)",
-                  borderColor: "rgba(231, 138, 83, 0.6)",
+                  boxShadow: "0 20px 40px rgba(255, 215, 0, 0.3)",
+                  borderColor: "rgba(255, 215, 0, 0.6)",
                 }}
                 style={{ transition: "all 0s ease-in-out" }}
               >
@@ -436,7 +436,7 @@ export default function Features() {
                 <div className="flex grow items-center justify-center select-none relative min-h-[300px] p-4">
                   <div className="relative w-full max-w-sm">
                     <img
-                      src="/modern-grid-layout.png"
+                      src="/modern-grid-layout-2.png"
                       alt="Dynamic Layout Example"
                       className="w-full h-auto rounded-lg shadow-lg"
                     />
